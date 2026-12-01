@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <title>Student Profile Generator</title>
+</head>
+<body class="d-flex flex-column justify-content-center m-5 p-5">
+    <div class="border border-1 border-black p-5 w-50"></div>
+    <script>
+        var name = prompt("Enter Your Name : ");
+        var college = prompt("Enter Your College Name : ");
+        var course = prompt("Enter Your Course Name : ");
+
+        document.querySelector("div").innerHTML = ` Student Name : ${name} <br> College Name : ${college} <br> Course Name : ${course}`;
+
+    </script>
+</body>
+</html>

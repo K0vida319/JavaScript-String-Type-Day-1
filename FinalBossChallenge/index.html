@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="icon" href="./icons/favIcon.png">
+    <script src="./script.js"></script>
+    <title>CertiKraft</title>
+    <style>
+        body
+        {
+            font-family: 'Trebuchet MS';
+            letter-spacing: 2px;
+            background-color: rgb(234, 234, 244);
+        }
+    </style>
+</head>
+<body class="container container-fluid">
+    <header class="text-center p-2 pt-5 pb-4" style="background-color: rgb(32, 32, 75);">
+        <p class="text-warning">CERTICRAFT STUDIO</p>
+        <h1 class="text-white fw-bold">Make your achievement official.</h1>
+        <p class="text-white">Create a personalized course completion certificate.</p>
+    </header>
+    <main class="p-5">
+        <!-- Form Section -->
+        <section class="d-flex flex-column align-items-center">
+            <div class="p-4 bg-white border border-2 rounded-4 w-50">
+                <h3 class="fw-bold lh-3">Certificate Details</h3>
+                <p>Enter the details below, then generate your certificate.</p>
+
+                <p>Student Name</p>
+                <input type="text" id="studentName" name="studentName" placeholder="e.g. Gurram Kovida" class="w-100 form-control p-2 ps-3 fst-italic border border-1 border-secondary" required>
+                
+                <br>                
+                
+                <p>Course Name</p>
+                <input type="text" id="courseName" name="courseName" placeholder="e.g. Full Stack Java" class="w-100 form-control p-2 ps-3 fst-italic border border-1 border-secondary" required>
+
+                <br>
+
+                <p>Institute name</p>
+                <input type="text" id="instituteName" name="instituteName" placeholder="e.g. Naresh IT Technologies" class="w-100 form-control p-2 ps-3 fst-italic border border-1 border-secondary" required>
+
+                <br>
+
+                <p>Completion date</p>
+                <input type="date" id="completionDate" class="w-100 form-control p-2 ps-3 border border-1 border-secondary" required>
+
+               <button class="p-2 btn btn-warning mt-4 mb-4 w-100" onclick="generateCertificate()">Generate Certificate</button> 
+               <p id="warningField"></p>
+               <p style="font-size: small;">Tip: Enter all details to create your certificate preview.</p>
+            </div>
+        </section>
+
+        <!-- Certificate -->
+         <section class="d-flex flex-column align-items-center mt-5 mb-5">
+            
+            <div class="bg-white rounded-4 w-100 p-5" >
+                
+                <div class="d-flex justify-content-between">
+                    
+                    <div class="mb-3" style="line-height: 10px;">
+                        <p class="text-warning fw-bold">YOUR PREVIEW</p>
+                        <h3 class="fw-bold">Certificate Preview</h3>
+                    </div>
+                    <div>
+                        <p class="bg-warning-subtle w-100 rounded-5 p-1 ps-2 pe-2 mt-4 text-success fw-bold" style="font-size: small;">LIVE DESIGN</p>
+                    </div>
+                </div>
+
+                <div class="text-center " style="background-color: rgba(234, 227, 191, 0.4); border: 2px solid rgb(226, 151, 53); line-height: 20px;">
+                    
+                    <div class="m-3 pb-3 shadow-sm d-flex flex-column align-items-center" style="border: 2px solid rgba(129, 68, 68, 0.4);">
+                        <div class="p-5">
+                            <div class="bi-star-fill p-1 ps-2" style="color:rgba(129, 68, 68, 0.9); border: 2px solid rgba(129, 68, 68, 0.4); border-radius: 100%; width: 35px; height: 35px;"></div>
+                       
+                            <div class="mt-3 mb-3 pb-4 " style="line-height: 5px; border-bottom: 2px solid sienna;">
+                                <h1 class="fw-bold">CERTIFICATE</h1>
+                                <p>OF COMPLETION</p>
+                            </div>
+                            <p style="font-size: 12px;">This certificate is proudly presented to</p>
+                            <p class="fst-italic fw-bold fs-1" id="stdName">YOUR NAME</p>
+                            <p>for successfully completing the course</p>
+                            <p class="fw-bolder fs-3" id="cName" style="color: rgb(169, 127, 22);">Your Course Name</p>
+                            <p id="instName">Your Institute Name</p>
+                        </div>
+                       
+                        <div class="text-center d-flex col justify-content-between w-100 p-3" style="font-size: 14px;">
+                            <div class="me-5 ">
+                                <span style="color: goldenrod; line-height: 10px;" class="fw-bold">COMPLETION DATE</span>
+                                <br>
+                                <span id="date">To be announced</span>
+                            </div>
+                            <div class="ms-5 pt-2" style="border-top: 2px solid rgba(129, 68, 68, 0.4) ;">Authorized Signature</div>
+                        </div>                    
+                </div>
+                
+            </div>
+            <div class="bg-secondary-subtle mt-3 p-3 rounded-4">
+                    <p id="charCount">Student Name characters: 0</p>
+                    <p id="upperCase">Uppercase preview: YOUR NAME</p>
+                </div>
+         </section>
+    </main>
+    <footer class="text-center mb-4">
+        CertiCraft Studio · Celebrate every step forward.
+    </footer>
+</body>
+</html>
